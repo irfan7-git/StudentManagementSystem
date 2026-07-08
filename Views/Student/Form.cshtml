@@ -1,0 +1,45 @@
+﻿@page
+@model SchoolStudentInfo.Views.Student.IndexModel
+@{
+}
+<html>
+    <head>
+    <script src="https://ajax.googleapis.com"></script>
+</head>
+<body>
+    <h1>Student Info</h1>
+    <form action="/Student/Student" id="listAllForm"  method="post"></form>
+    <div id="form">
+        <form method="post">
+            <label for="name">NAME : </label>
+            <input type="text" name="StudName" id="name" value="" placeholder="Enter your name" autocomplete="on" />
+
+        </form>
+        <a onclick="myFunc()" class="btn btn-primary">Submit</a>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        function myFunc(){
+
+            var nameValue = $('#name').val();
+
+            $.ajax({
+            url:'/Student/SaveName',
+            type: 'POST',
+            data:{name : nameValue},
+            success: function (response){
+                alert("Successfully Submitted to DB !",response);
+                 alert("Rows inserted: " + response.rows);
+                $("#listAllForm").submit()
+
+            },
+            error: function (err){
+                alert("Error" ,err);
+            }
+        });
+
+        }
+    </script>
+</body>
+</html>
